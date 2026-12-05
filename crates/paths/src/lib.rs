@@ -450,6 +450,6 @@ fn is_absolute(path: &Utf8Path) -> bool {
 
     #[cfg(not(all(target_family = "wasm", target_os = "unknown")))]
     {
-        is_absolute(path)
+        path.is_absolute()
     }
 }
