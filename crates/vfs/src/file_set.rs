@@ -29,6 +29,11 @@ impl FileSet {
     /// the set, returns [`None`].
     pub fn resolve_path(&self, path: AnchoredPath<'_>) -> Option<FileId> {
         let mut base = self.paths.get(&path.anchor)?.clone();
+        // `include!` and `include_str!` can use paths from the build environment.
+        // Absolute virtual paths still resolve only within the anchor's file set.
+        if base.as_path().is_none() && path.path.starts_with('/') {
+            return self.files.get(&VfsPath::new_virtual_path(path.path.to_owned())).copied();
+        }
         base.pop();
         let path = base.join(path.path)?;
         self.files.get(&path).copied()
