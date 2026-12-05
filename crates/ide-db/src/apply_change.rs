@@ -1,6 +1,6 @@
 //! Applies changes to the IDE state transactionally.
 
-use std::time::{Duration, Instant};
+use web_time::{Duration, Instant};
 
 use profile::Bytes;
 use salsa::Database as _;

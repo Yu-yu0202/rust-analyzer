@@ -3,7 +3,8 @@
 use std::borrow::Cow;
 use std::io as sio;
 use std::process::Command;
-use std::{cmp::Ordering, ops, time::Instant};
+use std::{cmp::Ordering, ops};
+use web_time::Instant;
 
 mod macros;
 

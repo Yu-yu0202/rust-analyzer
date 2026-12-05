@@ -1097,6 +1097,7 @@ dependencies = [
  "tracing",
  "triomphe",
  "url",
+ "web-time",
 ]
 
 [[package]]
@@ -1168,6 +1169,7 @@ dependencies = [
  "tracing",
  "triomphe",
  "vfs",
+ "web-time",
 ]
 
 [[package]]
@@ -2025,6 +2027,7 @@ dependencies = [
  "libc",
  "perf-event",
  "tikv-jemalloc-ctl",
+ "web-time",
  "windows-sys",
 ]
 
@@ -2769,6 +2772,7 @@ dependencies = [
  "salsa",
  "thin-vec",
  "tracing",
+ "web-time",
  "windows-sys",
 ]
 
@@ -3436,6 +3440,16 @@ name = "web-sys"
 version = "0.3.99"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6d621441cfc37b84979402712047321980c178f299193a3589d05b99e8763436"
+dependencies = [
+ "js-sys",
+ "wasm-bindgen",
+]
+
+[[package]]
+name = "web-time"
+version = "1.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb"
 dependencies = [
  "js-sys",
  "wasm-bindgen",

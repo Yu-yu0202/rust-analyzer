@@ -21,6 +21,7 @@ tracing.workspace = true
 crossbeam-utils = "0.8.21"
 thin-vec.workspace = true
 salsa = { workspace = true, optional = true }
+web-time.workspace = true
 # Think twice before adding anything here
 
 [target.'cfg(unix)'.dependencies]

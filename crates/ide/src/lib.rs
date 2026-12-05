@@ -60,7 +60,7 @@ mod view_mir;
 mod view_syntax_tree;
 
 use std::panic::{AssertUnwindSafe, UnwindSafe};
-use std::time::Duration;
+use web_time::Duration;
 
 use cfg::CfgOptions;
 use fetch_crates::CrateInfo;

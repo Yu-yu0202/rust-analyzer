@@ -2,10 +2,8 @@
 
 #![allow(clippy::print_stderr)]
 
-use std::{
-    fmt,
-    time::{Duration, Instant},
-};
+use std::fmt;
+use web_time::{Duration, Instant};
 
 use crate::MemoryUsage;
 

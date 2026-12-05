@@ -1,8 +1,8 @@
 use hir::{ConstEvalError, ConstEvalErrorPretty as _, DefWithBody, DisplayTarget, Semantics};
 use ide_db::{FilePosition, RootDatabase, base_db::SourceDatabase, line_index};
-use std::time::{Duration, Instant};
 use stdx::format_to;
 use syntax::{AstNode, TextRange, algo::ancestors_at_offset, ast};
+use web_time::{Duration, Instant};
 
 // Feature: Interpret A Function, Static Or Const.
 //

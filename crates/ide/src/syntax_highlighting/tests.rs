@@ -1,4 +1,4 @@
-use std::time::Instant;
+use web_time::Instant;
 
 use expect_test::{ExpectFile, expect_file};
 use ide_db::{SymbolKind, ra_fixture::RaFixtureConfig};

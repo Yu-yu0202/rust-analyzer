@@ -27,6 +27,7 @@ smallvec.workspace = true
 triomphe.workspace = true
 nohash-hasher.workspace = true
 rustc_apfloat = "0.2.3"
+web-time.workspace = true
 
 # local deps
 cfg.workspace = true
