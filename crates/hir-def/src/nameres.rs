@@ -47,6 +47,9 @@
 //! path and, upon success, we run macro expansion and "collect module" phase on
 //! the result
 
+#[cfg(feature = "aot-probe")]
+#[doc(hidden)]
+pub mod aot_probe;
 pub mod assoc;
 pub mod attr_resolution;
 mod collector;
@@ -207,6 +210,8 @@ pub struct DefMap {
 
     /// The crate data that is shared between a crate's def map and all its block def maps.
     data: Arc<DefMapCrateData>,
+    #[cfg(feature = "aot-probe")]
+    restored: bool,
 }
 
 /// Data that belongs to a crate which is shared between a crate's def map and all its block def maps.
@@ -422,6 +427,15 @@ pub(crate) fn crate_local_def_map(db: &dyn SourceDatabase, crate_id: Crate) -> D
         module_data,
         None,
     );
+    #[cfg(feature = "aot-probe")]
+    let def_map = {
+        let mut def_map = def_map;
+        if aot_probe::restore(db, &mut def_map) {
+            def_map.restored = true;
+            return DefMapPair::new(db, def_map, LocalDefMap::default());
+        }
+        def_map
+    };
     let (def_map, local_def_map) =
         collector::collect_defs(db, def_map, TreeId::new(root_file_id.into(), None), None);
 
@@ -493,6 +507,8 @@ impl DefMap {
             diagnostics: ThinVec::new(),
             data: crate_data,
             macro_def_to_macro_id: ThinFxHashMap::default(),
+            #[cfg(feature = "aot-probe")]
+            restored: false,
         }
     }
     fn shrink_to_fit(&mut self) {
@@ -508,6 +524,8 @@ impl DefMap {
             prelude: _,
             data: _,
             macro_def_to_macro_id,
+            #[cfg(feature = "aot-probe")]
+                restored: _,
         } = self;
 
         macro_def_to_macro_id.shrink_to_fit();

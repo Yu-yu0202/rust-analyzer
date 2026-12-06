@@ -28,6 +28,7 @@ smallvec.workspace = true
 triomphe.workspace = true
 rustc_apfloat = "0.2.3"
 salsa.workspace = true
+serde = { workspace = true, features = ["derive"], optional = true }
 
 ra-ap-rustc_parse_format.workspace = true
 ra-ap-rustc_abi.workspace = true
@@ -53,6 +54,7 @@ test-utils.workspace = true
 test-fixture.workspace = true
 
 [features]
+aot-probe = ["dep:serde"]
 in-rust-tree = ["hir-expand/in-rust-tree"]
 
 [lints]

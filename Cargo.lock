@@ -862,6 +862,7 @@ dependencies = [
  "rustc-hash 2.1.2",
  "rustc_apfloat",
  "salsa",
+ "serde",
  "smallvec",
  "span",
  "stdx",
