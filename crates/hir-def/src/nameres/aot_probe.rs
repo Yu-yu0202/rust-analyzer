@@ -14,7 +14,7 @@ use super::{
 };
 use crate::{
     AdtId, AstId, EnumLoc, ImplLoc, Intern, Lookup, ModuleDefId, ModuleId, ModuleIdLt, StructLoc,
-    UseLoc,
+    TraitLoc, UseLoc,
     item_scope::{ImportId, ImportOrExternCrate, ItemScope, PerNsGlobImports},
     item_tree::TreeId,
     per_ns::PerNs,
@@ -82,6 +82,7 @@ struct Declaration {
 enum Kind {
     Record,
     Enum,
+    Trait,
     Child,
 }
 
@@ -189,6 +190,13 @@ fn export_scope(
                     return None;
                 }
                 (Kind::Enum, id.to_range(db))
+            }
+            ModuleDefId::TraitId(id) => {
+                let id = id.lookup(db).id;
+                if id.file_id != file {
+                    return None;
+                }
+                (Kind::Trait, id.to_range(db))
             }
             ModuleDefId::ModuleId(id) if allow_children => {
                 let declaration = id.def_map(db)[id].origin.declaration()?;
@@ -394,6 +402,12 @@ impl Scope {
                             .into(),
                         item.name()?,
                     ),
+                    (Kind::Trait, ast::Item::Trait(item)) if plain_public(item) => (
+                        TraitLoc { container: root, id: AstId::new(file, ast_ids.ast_id(item)) }
+                            .intern(db)
+                            .into(),
+                        item.name()?,
+                    ),
                     _ => return None,
                 };
             if name.text() != decl.name {
@@ -467,7 +481,8 @@ pub fn root_path(db: &dyn SourceDatabase, krate: Crate) -> Option<String> {
     virtual_path(db, data.root_file_id)
 }
 
-fn virtual_path(db: &dyn SourceDatabase, file: base_db::FileId) -> Option<String> {
+/// Returns the source path of a file in a virtual library root.
+pub fn virtual_path(db: &dyn SourceDatabase, file: base_db::FileId) -> Option<String> {
     let root = db.file_source_root(file).source_root_id(db);
     let sources = db.source_root(root).source_root(db);
     let path = sources.path_for_file(&file)?;

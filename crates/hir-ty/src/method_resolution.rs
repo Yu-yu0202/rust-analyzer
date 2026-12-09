@@ -8,6 +8,9 @@
 
 mod confirm;
 mod probe;
+#[cfg(feature = "aot-probe")]
+#[doc(hidden)]
+pub mod aot_probe;
 
 use either::Either;
 use hir_expand::name::Name;
@@ -686,6 +689,8 @@ impl<'db> OneTraitImplsBuilder<'db> {
 #[derive(Debug, PartialEq, SalsaValue)]
 pub struct TraitImpls<'db> {
     map: FxHashMap<TraitId, OneTraitImpls<'db>>,
+    #[cfg(feature = "aot-probe")]
+    restored: bool,
 }
 
 #[salsa::tracked]
@@ -695,6 +700,10 @@ impl<'db> TraitImpls<'db> {
         let _p = tracing::info_span!("inherent_impls_in_crate_query", ?krate).entered();
 
         let crate_def_map = crate_def_map(db, krate);
+        #[cfg(feature = "aot-probe")]
+        if let Some(restored) = aot_probe::restore(db, crate_def_map) {
+            return Arc::new(restored);
+        }
         let result = Self::collect_def_map(db, crate_def_map);
         Arc::new(result)
     }
@@ -756,7 +765,11 @@ impl<'db> TraitImpls<'db> {
             .map(|(trait_id, trait_map)| (trait_id, trait_map.finish()))
             .collect::<FxHashMap<_, _>>();
         map.shrink_to_fit();
-        return Self { map };
+        return Self {
+            map,
+            #[cfg(feature = "aot-probe")]
+            restored: false,
+        };
 
         fn collect<'db>(
             db: &'db dyn HirDatabase,

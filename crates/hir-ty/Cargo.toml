@@ -55,6 +55,7 @@ span.workspace = true
 thin-vec = "0.2.16"
 
 [features]
+aot-probe = ["hir-def/aot-probe"]
 in-rust-tree = ["hir-expand/in-rust-tree"]
 
 [lints]
